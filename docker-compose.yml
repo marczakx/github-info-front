@@ -3,13 +3,14 @@ version: '2.2'
 services:
 
   auth-db:
-    image: postgres
+    image: postgres:15
     restart: always
     environment:
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: dbpas-change-it
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
-      interval: 1s
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
       timeout: 5s
       retries: 10
 
@@ -26,10 +27,10 @@ services:
         condition: service_healthy
 
   auth-liquibase:
-    image: liquibase/liquibase
+    image: liquibase/liquibase:4.19
     volumes:
       - ./vol/liquibase/:/liquibase/changelog/
-    command: update --url=jdbc:postgresql://auth-db:5432/postgres --changelog-file=changelog.xml  --username=postgres --password=dbpas-change-it
+    command: update --url=jdbc:postgresql://auth-db:5432/postgres --changelog-file=changelog/changelog.xml  --username=postgres --password=dbpas-change-it
     depends_on:
       auth-db:
         condition: service_healthy

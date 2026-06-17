@@ -18,3 +18,8 @@ See:
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+To run via Docker:
+```sh
+docker run -p 4545:4200 -it --rm -v $(pwd):/app -w /app node:22 sh -c "npm install -g @angular/cli && npm install --save-dev @angular-devkit/build-angular&& ng serve --host 0.0.0.0"
+```
